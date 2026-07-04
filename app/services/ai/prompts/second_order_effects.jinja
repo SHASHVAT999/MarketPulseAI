@@ -1,0 +1,18 @@
+Analyze the potential second-order effects of this event.
+
+DEFINITIONS:
+- First-order effects are immediate, obvious consequences.
+- Second-order effects are indirect, downstream consequences that cascade from first-order effects.
+
+CHAIN-OF-REASONING EXAMPLE:
+  Event: "RBI raises repo rate by 25bps"
+  First-order: Banks' cost of funds increases -> lending rates rise
+  Second-order 1: Higher lending rates -> mortgage demand falls -> real estate sector weakens -> construction companies see lower revenue
+  Second-order 2: Higher deposit rates -> savings become attractive -> equity market outflows -> mid-cap stocks under pressure
+  Second-order 3: Stronger rupee (rate differential) -> IT export earnings impacted when converted to INR
+
+RULES:
+- Each second-order effect MUST include an "affected_sector" from the Sectors list provided above.
+- Do NOT reference sectors that are not in the deterministic Sectors list.
+- Show the logical chain: cause -> intermediate step -> final effect.
+- Limit to 3-5 most material second-order effects.

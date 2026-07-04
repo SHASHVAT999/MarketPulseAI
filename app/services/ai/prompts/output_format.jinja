@@ -1,0 +1,70 @@
+OUTPUT FORMAT
+
+Return your analysis as a single JSON object matching this EXACT schema.
+Do NOT include any text before or after the JSON.
+
+{
+    "summary": "2-3 sentence summary of the event and its market significance",
+    "market_interpretation": "Detailed explanation of how markets will interpret this event and the transmission mechanism",
+    "confidence_adjustment": 0.05,
+    "second_order_effects": [
+        {"description": "Chain of reasoning for the indirect effect", "affected_sector": "Sector from the list above"}
+    ],
+    "historical_analogues": [
+        {"event": "Description of the historical event", "similarity_score": 0.8, "outcome": "What happened in markets after"}
+    ],
+    "risks": [
+        {"description": "Risk description", "impact": "High|Medium|Low", "probability": "High|Medium|Low"}
+    ],
+    "opportunities": [
+        {"description": "Opportunity description", "impact": "High|Medium|Low", "probability": "High|Medium|Low"}
+    ],
+    "uncertainties": ["Unknown variable 1", "Unknown variable 2"],
+    "bull_case": {"description": "Optimistic scenario", "probability": 0.25},
+    "bear_case": {"description": "Pessimistic scenario", "probability": 0.25},
+    "base_case": {"description": "Most likely scenario", "probability": 0.50},
+    "reasoning": "Step-by-step reasoning explaining how you arrived at these conclusions from the provided data",
+    "timestamp": "ISO-8601 timestamp"
+}
+
+FEW-SHOT EXAMPLE
+
+Input event: "Federal Reserve raises interest rates by 25 basis points, citing persistent inflation."
+Entities: Federal Reserve | Topics: Interest Rates, Monetary Policy | Sectors: Banking, Insurance, NBFC | Companies: HDFC Bank, ICICI Bank, Kotak Mahindra Bank
+
+Example output:
+{
+    "summary": "The Federal Reserve raised rates by 25bps as expected, signalling continued vigilance against inflation. This reinforces the higher-for-longer rate narrative that has been building over recent FOMC communications.",
+    "market_interpretation": "Indian banking stocks may see mixed impact: net interest margins benefit from higher global rates, but FII outflows from emerging markets accelerate as US yields become more attractive. The RBI may feel less pressure to cut rates domestically, supporting banking margins but weighing on rate-sensitive sectors like real estate and NBFCs.",
+    "confidence_adjustment": 0.05,
+    "second_order_effects": [
+        {"description": "Higher US rates -> stronger dollar -> rupee depreciation -> imported inflation rises -> RBI holds rates longer -> NBFC funding costs stay elevated", "affected_sector": "NBFC"},
+        {"description": "Higher global yields -> FII equity outflows from India -> mid-cap and small-cap stocks face selling pressure -> Insurance investment portfolios see mark-to-market losses", "affected_sector": "Insurance"},
+        {"description": "Rate differential narrows -> carry trade unwinds -> banking sector NIM supported but credit growth moderates", "affected_sector": "Banking"}
+    ],
+    "historical_analogues": [
+        {"event": "2018 Fed tightening cycle: Four rate hikes in 2018 led to emerging market currency weakness and equity outflows", "similarity_score": 0.75, "outcome": "Indian markets corrected 10-12% from highs; banking index outperformed broader market due to NIM expansion"},
+        {"event": "2013 Taper Tantrum: Fed signalled tapering of QE, triggering sharp EM outflows", "similarity_score": 0.60, "outcome": "Rupee fell 15% in 3 months; RBI responded with emergency measures; banking stocks recovered within 6 months"}
+    ],
+    "risks": [
+        {"description": "Aggressive Fed hawkishness beyond 25bps triggers sharp FII outflows from Indian equities", "impact": "High", "probability": "Low"},
+        {"description": "Rupee depreciation beyond 84/USD increases imported inflation, forcing RBI to tighten", "impact": "Medium", "probability": "Medium"}
+    ],
+    "opportunities": [
+        {"description": "Banking sector NIM expansion as domestic lending rates remain elevated", "impact": "High", "probability": "High"},
+        {"description": "HDFC Bank and ICICI Bank benefit from flight-to-quality within banking sector", "impact": "Medium", "probability": "Medium"}
+    ],
+    "uncertainties": [
+        "Fed forward guidance language - dovish vs hawkish tilt",
+        "RBI policy response timing and magnitude",
+        "Global risk appetite and FII flow direction",
+        "US inflation trajectory over next 2-3 months"
+    ],
+    "bull_case": {"description": "Fed signals pause after this hike; dovish guidance triggers relief rally in EM; banking stocks lead with NIM expansion thesis", "probability": 0.25},
+    "bear_case": {"description": "Fed signals further hikes; dollar surges; FII outflows accelerate; rupee breaks key support; RBI forced to respond with tightening", "probability": 0.25},
+    "base_case": {"description": "Market absorbs expected hike with limited volatility; banking sector modestly positive on NIM story; broader market range-bound awaiting RBI guidance", "probability": 0.50},
+    "reasoning": "The 25bps hike was widely expected, limiting surprise impact. The key variable is forward guidance. Historical analogues (2018, 2013) suggest EM markets face 2-4 weeks of adjustment. Indian banking sector has structural NIM tailwind. Companies like HDFC Bank and ICICI Bank are well-positioned given their liability franchise. The deterministic confidence of the event-sector relationship supports a modest positive adjustment.",
+    "timestamp": "2026-07-04T00:00:00Z"
+}
+
+Now analyze the actual event provided above and return your JSON response.
