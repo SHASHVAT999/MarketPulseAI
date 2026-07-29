@@ -19,6 +19,17 @@ class MockProvider(BaseProvider):
         self, prompt: str
     ) -> Tuple[Optional[str], Optional[int]]:
         payload = {
+            "market_outlook": "Neutral",
+            "time_horizon": "1-5 Trading Days",
+            "confidence": 80,
+            "priority": "Medium",
+            "biggest_takeaway": "This is a mock takeaway sentence exactly as required.",
+            "things_to_watch": ["Mock variable 1"],
+            "affected_sectors": ["Banking"],
+            "positive_companies": ["Mock Co"],
+            "negative_companies": [],
+            "neutral_companies": [],
+            "validation_status": "Pending",
             "summary": "This is a mock summary generated deterministically.",
             "market_interpretation": "The market views this event as a mild positive.",
             "confidence_adjustment": 0.0,

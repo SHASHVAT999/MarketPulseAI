@@ -17,6 +17,7 @@ from app.models.intelligence import (
 )
 from app.schemas.intelligence import (
     CompanyCreate,
+    CompanyImportSummary,
     CompanyResponse,
     EntityCreate,
     EntityResponse,
@@ -165,3 +166,18 @@ async def get_event_intelligence(
             for c in comp_res.scalars().all()
         ],
     )
+
+
+@router.post(
+    "/company-import",
+    dependencies=[Depends(audit_logger)],
+    response_model=CompanyImportSummary,
+)
+async def import_companies(session: AsyncSession = Depends(get_session)):
+    """Run the NSE Company Import System."""
+    from app.services.company_import.company_import_service import (
+        CompanyImportService,
+    )
+
+    service = CompanyImportService(session)
+    return await service.import_nse_companies()

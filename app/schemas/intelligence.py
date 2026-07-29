@@ -55,11 +55,21 @@ class SectorResponse(SectorBase):
 class CompanyBase(BaseModel):
     ticker: str
     name: str
+    isin: str | None = None
     sector_id: int | None = None
     country: str | None = None
     exchange: str | None = None
     market_cap: float | None = None
     aliases: list[str] | None = None
+
+
+class CompanyImportSummary(BaseModel):
+    downloaded: int
+    inserted: int
+    updated: int
+    skipped: int
+    failed: int
+    duration_seconds: float
 
 
 class CompanyCreate(CompanyBase):

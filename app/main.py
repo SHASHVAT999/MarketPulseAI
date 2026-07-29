@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routers import admin, events, health, sources
+from app.api.routers import admin, events, health, intelligence, search, sources
 from app.core.config.settings import get_settings
 from app.db.base import close_db, get_session_factory, init_db
 from app.models import Base
@@ -104,4 +104,6 @@ app = FastAPI(
 app.include_router(health.router)
 app.include_router(events.router)
 app.include_router(sources.router)
+app.include_router(intelligence.router)
+app.include_router(search.router)
 app.include_router(admin.router)

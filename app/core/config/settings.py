@@ -52,6 +52,7 @@ class Settings(BaseSettings):
     ENABLE_TOPIC_CLASSIFICATION: bool = True
     ENABLE_COMPANY_MAPPING: bool = True
     ENABLE_SECTOR_MAPPING: bool = True
+    FUZZY_MATCH_THRESHOLD: float = 85.0
 
     # Graph Engine
     ENABLE_RELATIONSHIPS: bool = True

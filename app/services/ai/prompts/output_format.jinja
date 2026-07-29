@@ -3,7 +3,29 @@ OUTPUT FORMAT
 Return your analysis as a single JSON object matching this EXACT schema.
 Do NOT include any text before or after the JSON.
 
+Constraints:
+- `market_outlook` MUST be one of: "Bullish", "Neutral", "Bearish"
+- `time_horizon` MUST be one of: "Intraday", "1-5 Trading Days", "Medium Term", "Long Term"
+- `priority` MUST be one of: "High", "Medium", "Low"
+- `confidence` MUST be an integer between 0 and 100.
+- `biggest_takeaway` MUST be exactly one sentence and MAXIMUM 25 words. It must be highly actionable.
+- `things_to_watch` MUST be a list of specific monitoring points or upcoming catalysts, NOT predictions.
+- `affected_sectors`, `positive_companies`, `negative_companies`, and `neutral_companies` MUST only include entities provided in the input. Do not hallucinate names.
+- `validation_status` MUST be "Pending".
+
 {
+    "market_outlook": "Bullish|Neutral|Bearish",
+    "time_horizon": "Intraday|1-5 Trading Days|Medium Term|Long Term",
+    "confidence": 85,
+    "priority": "High|Medium|Low",
+    "biggest_takeaway": "Maximum 25 words, single actionable sentence.",
+    "things_to_watch": ["Upcoming policy statement", "Next week's inflation print"],
+    "affected_sectors": ["Sector1"],
+    "positive_companies": ["Company1"],
+    "negative_companies": ["Company2"],
+    "neutral_companies": [],
+    "validation_status": "Pending",
+
     "summary": "2-3 sentence summary of the event and its market significance",
     "market_interpretation": "Detailed explanation of how markets will interpret this event and the transmission mechanism",
     "confidence_adjustment": 0.05,
@@ -34,6 +56,21 @@ Entities: Federal Reserve | Topics: Interest Rates, Monetary Policy | Sectors: B
 
 Example output:
 {
+    "market_outlook": "Neutral",
+    "time_horizon": "1-5 Trading Days",
+    "confidence": 85,
+    "priority": "High",
+    "biggest_takeaway": "The Fed's widely anticipated 25bps hike reinforces higher-for-longer rates, shifting focus entirely to Powell's forward guidance language.",
+    "things_to_watch": [
+        "Powell's press conference language on future hikes",
+        "US Non-Farm Payrolls data next week",
+        "FII equity flow data over the next 3 sessions"
+    ],
+    "affected_sectors": ["Banking", "Insurance", "NBFC"],
+    "positive_companies": ["HDFC Bank", "ICICI Bank"],
+    "negative_companies": [],
+    "neutral_companies": ["Kotak Mahindra Bank"],
+    "validation_status": "Pending",
     "summary": "The Federal Reserve raised rates by 25bps as expected, signalling continued vigilance against inflation. This reinforces the higher-for-longer rate narrative that has been building over recent FOMC communications.",
     "market_interpretation": "Indian banking stocks may see mixed impact: net interest margins benefit from higher global rates, but FII outflows from emerging markets accelerate as US yields become more attractive. The RBI may feel less pressure to cut rates domestically, supporting banking margins but weighing on rate-sensitive sectors like real estate and NBFCs.",
     "confidence_adjustment": 0.05,

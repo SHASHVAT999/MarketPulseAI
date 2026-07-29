@@ -47,7 +47,7 @@ class TestRetryLogic:
         result = await fetch_feed(source, mock_session)
         assert result == b"<rss>content</rss>"
         # get() should have been called exactly once
-        assert mock_session.get.call_count == 1
+        assert mock_session.get.call_count == 1  # type: ignore[attr-defined]
 
     async def test_retries_on_client_error(self) -> None:
         """fetch_feed retries on aiohttp.ClientError."""

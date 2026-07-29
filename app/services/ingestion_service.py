@@ -95,9 +95,20 @@ async def run_ingestion(
                     try:
                         async with session_factory() as session:
                             ai_orchestrator = AIOrchestrator(session)
-                            await ai_orchestrator.enrich_event(
+                            ai_output = await ai_orchestrator.enrich_event(
                                 event_id, deterministic_payload
                             )
+
+                            # 1.6 Company Linking
+                            if ai_output:
+                                from app.services.company_linking.company_linking_service import (  # noqa: E501
+                                    CompanyLinkingService,
+                                )
+
+                                linker = CompanyLinkingService(session)
+                                await linker.link_companies(event_id, ai_output)
+                                await session.commit()
+
                     except Exception as e:
                         await logger.aerror(
                             "ai_enrichment_error", event_id=event_id, error=str(e)

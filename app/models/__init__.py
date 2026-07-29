@@ -15,7 +15,7 @@ from app.models.intelligence import (
 )
 from app.models.notification import DeliveryQueue, Notification, NotificationRule
 from app.models.reasoning import ReasoningOutput, ReasoningRun
-from app.models.validation import EventStudy
+from app.models.validation import EventReturn, EventStudy, HistoricalEvent
 
 __all__ = [
     "Base",

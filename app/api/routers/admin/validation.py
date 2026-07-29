@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import audit_logger
+from app.api.deps import audit_logger, require_authenticated
 from app.db.base import get_session
 from app.models.validation import EventStudy
 from app.schemas.validation import EventStudyResponse, GenericResponse
@@ -50,7 +50,9 @@ async def trigger_backtest(session: AsyncSession = Depends(get_session)):
 
 
 @router.get(
-    "/relationship-validation/{relationship_id}", response_model=EventStudyResponse
+    "/relationship-validation/{relationship_id}",
+    dependencies=[Depends(require_authenticated)],
+    response_model=EventStudyResponse,
 )
 async def get_relationship_validation(
     relationship_id: int, session: AsyncSession = Depends(get_session)

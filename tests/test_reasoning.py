@@ -15,6 +15,7 @@ Target: ≥90% line coverage on app/services/ai/ modules.
 
 import json
 from datetime import datetime, timezone
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -50,13 +51,23 @@ from app.services.ai.validators.response_validator import ResponseValidator
 
 def _make_output(**overrides) -> ReasoningOutputSchema:
     """Helper to build a valid ReasoningOutputSchema with sensible defaults."""
-    defaults = {
-        "summary": "The Federal Reserve raised rates by 25bps.",
-        "market_interpretation": "Banking sector benefits from higher NIM.",
-        "confidence_adjustment": 0.05,
+    defaults: dict[str, Any] = {
+        "summary": "The Federal Reserve hiked interest rates by 25bps today.",
+        "market_interpretation": "Markets reacted negatively to hawkish tone.",
+        "market_outlook": "Bearish",
+        "time_horizon": "1-5 Trading Days",
+        "confidence": 85,
+        "priority": "High",
+        "biggest_takeaway": "Rates higher for longer.",
+        "things_to_watch": ["Powell presser"],
+        "affected_sectors": ["Banking"],
+        "positive_companies": [],
+        "negative_companies": ["HDFC Bank"],
+        "neutral_companies": [],
+        "confidence_adjustment": 0.0,
         "second_order_effects": [
             SecondOrderEffect(
-                description="Higher rates → mortgage demand falls",
+                description="Higher borrowing costs",
                 affected_sector="Banking",
             )
         ],
@@ -89,7 +100,7 @@ def _make_output(**overrides) -> ReasoningOutputSchema:
         "timestamp": "2026-07-04T00:00:00Z",
     }
     defaults.update(overrides)
-    return ReasoningOutputSchema(**defaults)
+    return ReasoningOutputSchema(**defaults)  # type: ignore[arg-type]
 
 
 def _make_context(**overrides) -> dict:
@@ -365,8 +376,8 @@ class TestPromptRendering:
         template = _env.get_template("market_reasoning.jinja")
         ctx = _make_context()
         rendered = template.render(**ctx)
-        assert "DETERMINISTIC KNOWLEDGE" in rendered
-        assert "Banking" in rendered
+        assert "GROUNDING RULES" in rendered
+        assert "transmission mechanism" in rendered
 
     def test_historical_analogue_template_renders(self):
         """Historical analogue sub-template renders."""

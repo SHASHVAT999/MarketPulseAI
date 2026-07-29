@@ -170,3 +170,30 @@ class EventProcessingLog(Base):
 
     def __repr__(self) -> str:
         return f"<EventProcessingLog(event_id={self.event_id}, stage={self.stage!r})>"
+
+
+class EventAttachment(Base):
+    """Tracks attachments (like PDFs) associated with an Event."""
+
+    __tablename__ = "event_attachments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    event_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("events.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_url: Mapped[str] = mapped_column(Text, nullable=False)
+    content_type: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    file_size_bytes: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    storage_path: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
+
+    def __repr__(self) -> str:
+        return f"<EventAttachment(id={self.id}, file_name={self.file_name!r})>"

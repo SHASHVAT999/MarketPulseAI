@@ -39,6 +39,11 @@ def test_validator():
     raw_good = """```json
     {
         "summary": "Sum", "market_interpretation": "View",
+        "market_outlook": "Bullish", "time_horizon": "Intraday",
+        "confidence": 80, "priority": "High",
+        "biggest_takeaway": "Test takeaway", "things_to_watch": [],
+        "affected_sectors": [], "positive_companies": [],
+        "negative_companies": [], "neutral_companies": [],
         "confidence_adjustment": 0.05,
         "second_order_effects": [], "historical_analogues": [],
         "risks": [], "opportunities": [],

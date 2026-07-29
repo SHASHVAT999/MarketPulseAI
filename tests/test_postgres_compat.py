@@ -39,7 +39,7 @@ class TestBuildEngine:
             engine = _build_engine("postgresql+asyncpg://user:pass@localhost/testdb")
             assert engine is not None
             assert "postgresql" in str(engine.url)
-            assert engine.pool.size() == 10
+            assert engine.pool.size() == 10  # type: ignore[attr-defined]
             await engine.dispose()
 
 

@@ -143,6 +143,9 @@ class Company(Base):
         String(20), unique=True, index=True, nullable=False
     )
     name: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    isin: Mapped[str | None] = mapped_column(
+        String(50), unique=True, index=True, nullable=True
+    )
     sector_id: Mapped[int | None] = mapped_column(
         Integer, ForeignKey("sectors.id", ondelete="SET NULL"), nullable=True
     )
