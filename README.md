@@ -153,19 +153,6 @@ See `.env.example` for the full list with descriptions.
 
 See [API_REFERENCE.md](API_REFERENCE.md) for the complete endpoint documentation.
 
-## Roadmap
-
-Upcoming work, roughly in priority order:
-
-- [ ] Frontend authentication and user accounts
-- [ ] Watchlists and portfolio tracking
-- [ ] Push notifications (Telegram, email)
-- [ ] Real-time WebSocket updates
-- [ ] Portfolio-level intelligence aggregation
-- [ ] Docker and docker-compose for deployment
-- [ ] CI/CD pipeline (GitHub Actions)
-- [ ] Production deployment guide
-
 ## Contributing
 
 Contributions are welcome. Before submitting a pull request, please make sure:
