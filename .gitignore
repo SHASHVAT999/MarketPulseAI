@@ -21,7 +21,7 @@ env/
 
 # Environment
 .env
-.env.*
+!.env.example
 
 # Database
 *.db
@@ -30,6 +30,7 @@ env/
 data/*.db
 data/*.db-journal
 data/*.db-wal
+.data/
 
 # Coverage & Testing
 htmlcov/
